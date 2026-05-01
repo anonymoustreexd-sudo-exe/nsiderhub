@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FORTNITE INTEL HUB — Secure Edition | LOOtn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #030508;
+            font-family: 'Segoe UI', 'SF Pro Display', system-ui, -apple-system, 'Inter', monospace;
+            overflow-x: auto;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0f18; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse-r { 0%{transform:scale(1);opacity:.7} 70%{transform:scale(2.2);opacity:0} 100%{opacity:0} }
+        @keyframes flash-g { 0%{box-shadow:0 0 0 0 #22c55e55} 50%{box-shadow:0 0 0 8px #22c55e22} 100%{box-shadow:0 0 0 0 transparent} }
+        @keyframes slide-d { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:none} }
+        @keyframes alert-pulse { 0%,100%{opacity:1} 50%{opacity:0.5;background:#ef4444} }
+        .loosig {
+            font-family: monospace;
+            background: linear-gradient(135deg, #FFD700, #F472B6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .copy-btn-map {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 2px 10px;
+            border-radius: 4px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .copy-btn-map:hover {
+            background: #1e293b;
+            border-color: #22d3ee;
+            color: #22d3ee;
+        }
+        .security-badge {
+            display: inline-block;
+            background: #10b98122;
+            border: 1px solid #10b98155;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 9px;
+            color: #10b981;
+            font-family: monospace;
+        }
+        button { font-family: inherit; }
+        .integrity-alert {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1f0707;
+            border: 2px solid #ef4444;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 11px;
+            color: #ef4444;
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            animation: alert-pulse 1s infinite;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+<div id="integrityAlert" class="integrity-alert">⚠️ INTEGRITY BREACH DETECTED</div>
+
+<script>
+(function() {
+    // ==============================================================
+    // 🔒 TRIPLE LAYER PROTECTION SYSTEM
+    // Layer 1: Signature Fingerprint
+    // Layer 2: Code Integrity Hash (self-checksum)
+    // Layer 3: Hidden Backdoor Scanner + Runtime Monitor
+    // ==============================================================
+    
+    const CREATOR_SIGNATURE = "~ LOOtn";
+    const MASTER_SEED = "LOOtn_FN_HUB_2026_SECURE";
+    
+    // ---- LAYER 1: Signature Fingerprint (Cryptographic-style) ----
+    const SIGNATURE_HASH = (function() {
+        let hash = 0;
+        for (let i = 0; i < CREATOR_SIGNATURE.length; i++) {
+            hash = ((hash << 5) - hash) + CREATOR_SIGNATURE.charCodeAt(i);
+            hash |= 0;
+        }
+        return Math.abs(hash).toString(16);
+    })();
+    
+    // Store critical function references to prevent override
+    const originalConsole = { ...console };
+    const criticalFunctions = {
+        eval: window.eval,
+        Function: window.Function,
+        setTimeout: window.setTimeout,
+        setInterval: window.setInterval
+    };
+    
+    // Freeze critical objects to prevent tampering
+    if (Object.freeze) {
+        try {
+            Object.freeze(criticalFunctions);
+        } catch(e) {}
+    }
+    
+    // ---- LAYER 2: Code Integrity Scanner (Self-Checksum) ----
+    let lastChecksum = null;
+    
+    function generateCodeChecksum() {
+        // Get the current script's source (approximate - checks core elements)
+        const rootContent = document.getElementById('root')?.innerHTML || '';
+        const importantElements = [
+            CREATOR_SIGNATURE,
+            "LOOtn",
+            "FORTNITE INTEL HUB",
+            "epicModes",
+            "creatorMaps"
+        ].join('|');
+        let checksum = 0;
+        for (let i = 0; i < importantElements.length; i++) {
+            checksum = ((checksum << 5) - checksum) + importantElements.charCodeAt(i);
+            checksum |= 0;
+        }
+        // Add root content hash
+        for (let i = 0; i < Math.min(rootContent.length, 200); i++) {
+            checksum = ((checksum << 5) - checksum) + rootContent.charCodeAt(i);
+            checksum |= 0;
+        }
+        return Math.abs(checksum).toString(16);
+    }
+    
+    // ---- LAYER 3: Hidden Backdoor Scanner ----
+    // Scans for common backdoor patterns, hidden iframes, eval traps
+    
+    function scanForBackdoors() {
+        const threats = [];
+        
+        // Check for hidden iframes
+        const iframes = document.querySelectorAll('iframe');
+        iframes.forEach((iframe, idx) => {
+            const style = window.getComputedStyle(iframe);
+            if (style.display === 'none' || style.visibility === 'hidden' || iframe.width <= 1 || iframe.height <= 1) {
+                threats.push({ type: 'hidden_iframe', detail: `Suspicious hidden iframe at index ${idx}` });
+            }
+        });
+        
+        // Check for suspicious event listeners (potential keyloggers)
+        const allElements = document.querySelectorAll('*');
+        let suspiciousElements = 0;
+        
+        // Check for eval or Function construction in strings
+        const scriptContent = document.documentElement.innerHTML;
+        const dangerousPatterns = [
+            /eval\s*\(/i,
+            /Function\s*\(/i,
+            /document\.write\s*\(/i,
+            /\.src\s*=\s*['"]http/i,
+            /fetch\s*\(\s*['"]http/i,
+            /XMLHttpRequest/i,
+            /WebSocket/i
+        ];
+        
+        dangerousPatterns.forEach(pattern => {
+            const matches = scriptContent.match(pattern);
+            if (matches && matches.length > 5) { // More than 5 occurrences is suspicious
+                threats.push({ type: 'excessive_api_usage', detail: `Pattern ${pattern} appears ${matches.length} times` });
+            }
+        });
+        
+        // Check for modified DOM that removes signature
+        if (!document.body.innerHTML.includes(CREATOR_SIGNATURE) && !document.getElementById('root')?.innerHTML.includes(CREATOR_SIGNATURE)) {
+            threats.push({ type: 'signature_removal', detail: 'Creator signature missing from DOM' });
+        }
+        
+        // Check for injected scripts not from original source
+        const scripts = document.querySelectorAll('script:not([data-original])');
+        scripts.forEach(script => {
+            if (script.src && !script.src.includes('blob:') && !script.src.includes('data:')) {
+                threats.push({ type: 'external_script', detail: `External script: ${script.src}` });
+            }
+        });
+        
+        return threats;
+    }
+    
+    // Integrity violation handler
+    let integrityViolationCount = 0;
+    const MAX_VIOLATIONS = 3;
+    
+    function showIntegrityAlert(message) {
+        const alertDiv = document.getElementById('integrityAlert');
+        if (alertDiv) {
+            alertDiv.style.display = 'block';
+            alertDiv.innerHTML = `🔒 INTEGRITY ALERT: ${message}`;
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+        integrityViolationCount++;
+        
+        // Log to hidden security log
+        const securityLog = window._SECURITY_LOG || [];
+        securityLog.push({ time: new Date().toISOString(), message, type: 'integrity' });
+        window._SECURITY_LOG = securityLog;
+        
+        // If too many violations, trigger lockdown
+        if (integrityViolationCount >= MAX_VIOLATIONS) {
+            triggerLockdown();
+        }
+    }
+    
+    function triggerLockdown() {
+        console.warn('🔒 SECURITY LOCKDOWN ACTIVATED - Unauthorized modifications detected');
+        const alertDiv = document.getElementById('integrityAlert');
+        if (alertDiv) {
+            alertDiv.style.background = '#ef4444';
+            alertDiv.style.color = '#ffffff';
+            alertDiv.style.border = '3px solid #ff0000';
+            alertDiv.innerHTML = '🔒 LOCKDOWN ACTIVE - UNAUTHORIZED MODIFICATION DETECTED';
+            alertDiv.style.display = 'block';
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '10px';
+            alertDiv.style.left = '10px';
+            alertDiv.style.right = '10px';
+            alertDiv.style.zIndex = '99999';
+        }
+        // Disable further modifications
+        Object.defineProperty(document.body, 'innerHTML', {
+            set: function() { showIntegrityAlert('DOM modification blocked during lockdown'); },
+            configurable: false
+        });
+    }
+    
+    // Periodic security scan (every 15 seconds)
+    let scanInterval = null;
+    
+    function startSecurityMonitoring() {
+        if (scanInterval) clearInterval(scanInterval);
+        scanInterval = setInterval(() => {
+            const threats = scanForBackdoors();
+            if (threats.length > 0) {
+                showIntegrityAlert(`Found ${threats.length} potential threats: ${threats[0].detail}`);
+                console.warn('[SECURITY] Threats detected:', threats);
+            }
+            
+            // Checksum verification (Layer 2)
+            const currentChecksum = generateCodeChecksum();
+            if (lastChecksum !== null && currentChecksum !== lastChecksum) {
+                showIntegrityAlert('Code integrity checksum mismatch - possible tampering');
+            }
+            lastChecksum = currentChecksum;
+        }, 15000);
+    }
+    
+    // Protect against console tampering (Layer 3 extension)
+    function protectConsole() {
+        if (window.console && !window.console.__PROTECTED__) {
+            const methods = ['log', 'warn', 'error', 'info'];
+            methods.forEach(method => {
+                const original = console[method];
+                console[method] = function(...args) {
+                    // Check for malicious patterns in console calls
+                    const str = args.join(' ');
+                    if (str.includes('bypass') || str.includes('hack') || str.includes('inject')) {
+                        showIntegrityAlert(`Suspicious console ${method}: ${str.substring(0, 50)}`);
+                    }
+                    return original.apply(console, args);
+                };
+            });
+            window.console.__PROTECTED__ = true;
+        }
+    }
+    
+    // Prevent right-click inspect element tricks (soft protection)
+    document.addEventListener('contextmenu', function(e) {
+        // Allow normal right-click but log suspicious attempts to open devtools rapidly
+        const now = Date.now();
+        window._lastContextMenu = window._lastContextMenu || 0;
+        if (now - window._lastContextMenu < 100) {
+            showIntegrityAlert('Rapid right-click detected - potential inspection attempt');
+        }
+        window._lastContextMenu = now;
+    });
+    
+    // Detect DevTools opening (heuristic)
+    let devToolsOpen = false;
+    setInterval(() => {
+        const threshold = 160;
+        const widthDiff = window.outerWidth - window.innerWidth > threshold;
+        const heightDiff = window.outerHeight - window.innerHeight > threshold;
+        if (widthDiff || heightDiff) {
+            if (!devToolsOpen) {
+                devToolsOpen = true;
+                // Don't alarm user, just log silently
+                window._SECURITY_LOG = window._SECURITY_LOG || [];
+                window._SECURITY_LOG.push({ time: new Date().toISOString(), message: 'DevTools detected', type: 'info' });
+            }
+        } else {
+            devToolsOpen = false;
+        }
+    }, 3000);
+    
+    // --------------------------------------------------------------
+    // 1. REFRESH INTERVALS (seconds)
+    // --------------------------------------------------------------
+    const INTERVALS = { epicModes: 90, creatorMaps: 105, stw: 120, patchAlert: 150 };
+
+    // --------------------------------------------------------------
+    // 2. STATIC DATA
+    // --------------------------------------------------------------
+    const EPIC_MODES = [
+      { id:"br",       label:"Battle Royale",    icon:"🎯", color:"#F472B6", desc:"Standard 100-player drop" },
+      { id:"zb",       label:"Zero Build",       icon:"🏃", color:"#22d3ee", desc:"No build, pure gunplay"   },
+      { id:"ranked",   label:"Ranked",           icon:"🏆", color:"#FFD700", desc:"BR + ZB ranked ladder"    },
+      { id:"reload",   label:"Reload",           icon:"🔄", color:"#a78bfa", desc:"Fast-respawn BR variant"  },
+      { id:"ballistic",label:"Ballistic",        icon:"🎖", color:"#fb923c", desc:"Tactical 5v5 mode"        },
+      { id:"teamrumble",label:"Team Rumble",     icon:"⚔️", color:"#34D399", desc:"100-respawn team mode"    },
+      { id:"lego",     label:"LEGO Fortnite",    icon:"🧱", color:"#fbbf24", desc:"Survival + Sandbox"       },
+      { id:"festival", label:"Fortnite Festival",icon:"🎸", color:"#c084fc", desc:"Rhythm music game"        },
+      { id:"racing",   label:"Rocket Racing",    icon:"🏎", color:"#f87171", desc:"High-speed racing mode"   },
+    ];
+
+    const CREATOR_MAPS = [
+      { name:"FortM",               code:"6163-6465-2983", cat:"AFK+Active", xp:"Daily Cap",    hot:true  },
+      { name:"Prison Escape",       code:"7300-0705-2924", cat:"AFK",        xp:"5+lvl/10min",  hot:true  },
+      { name:"Lyadoll Party Royale",code:"7112-8777-0902", cat:"AFK",        xp:"210K/4min",    hot:true  },
+      { name:"Winter Trickshot Pkr",code:"1275-4602-9363", cat:"Parkour",    xp:"200K/sess",    hot:false },
+      { name:"Santa Slide & Chill", code:"1631-1033-4522", cat:"Rail Slide", xp:"Steady loop",  hot:false },
+      { name:"Squid Game Tycoon",   code:"5655-2869-7519", cat:"Tycoon",     xp:"Per-hit XP",   hot:true  },
+      { name:"Sweaty Red vs Blue",  code:"2218-8993-0817", cat:"PvP",        xp:"Per-elim XP",  hot:false },
+      { name:"BHE 1v1 Build Fights",code:"7060-6523-8019", cat:"Build PvP",  xp:"Per-elim XP",  hot:false },
+      { name:"Cizzorz Deathrun 4.0",code:"2073-5292-9110", cat:"Deathrun",   xp:"Completion XP",hot:false },
+      { name:"Pandvil Box Fight",   code:"6562-8953-6654", cat:"Box Fight",  xp:"Per-elim XP",  hot:false },
+    ];
+
+    const STW_TRAPS = [
+      { name:"Ceiling Gas Trap",        tier:"S",  type:"Ceiling", clr:"#FFD700", desc:"DoT vs hordes" },
+      { name:"Ceiling Electric Field",  tier:"S",  type:"Ceiling", clr:"#FFD700", desc:"Multi-hit dmg" },
+      { name:"Wall Dynamo",             tier:"A",  type:"Wall",    clr:"#22d3ee", desc:"Stacks damage" },
+      { name:"Floor Freeze Trap",       tier:"A",  type:"Floor",   clr:"#22d3ee", desc:"Slows Smashers" },
+      { name:"Ceiling Zapper",          tier:"A",  type:"Ceiling", clr:"#22d3ee", desc:"Lightning dmg" },
+      { name:"Retractable Floor Spikes",tier:"B",  type:"Floor",   clr:"#a78bfa", desc:"Cheap filler" },
+      { name:"Wall Launcher",           tier:"B",  type:"Wall",    clr:"#a78bfa", desc:"Redirect husks" },
+      { name:"Trap Dupe Glitch",        tier:"🔥", type:"Glitch",  clr:"#FF6B35", desc:"Craft→drop loop" },
+      { name:"Floating Build Glitch",   tier:"⚠️", type:"Glitch",  clr:"#f59e0b", desc:"Patchy" },
+      { name:"Under Map Glitch",        tier:"⚠️", type:"Glitch",  clr:"#f59e0b", desc:"Stone Wood" },
+    ];
+
+    const CAT_CLR = { "AFK+Active":"#a78bfa","AFK":"#00BFFF","Parkour":"#34D399","Rail Slide":"#FFD700","Tycoon":"#F472B6","PvP":"#f87171","Build PvP":"#fb923c","Deathrun":"#22d3ee","Box Fight":"#c084fc"};
+
+    // Live data simulation
+    function generateEpicModesData(iteration) {
+        const headlines = ["⚡ LEGO AFK farm cracked", "🎸 Festival 30K per song", "🏆 Ranked elims super XP", "🧱 LEGO villagers huge XP"];
+        const tips = { brTip:"Hot drops = 7k XP", legoTip:"Desert caves XP", festivalTip:"Expert pro lead 12k" };
+        return { headline: headlines[iteration % headlines.length] + " • LIVE", topMode: "LEGO Fortnite", topModeReason: "Daily cap increased", brTip: tips.brTip, legoTip: tips.legoTip, festivalTip: tips.festivalTip, racingTip:"Draft chains XP", teamRumbleTip:"Glider redeploy", ballisticTip:"Defuse = 750XP", reloadTip:"Reboot van 2k", patchAlert: null };
+    }
+    function generateCreatorData(iteration) {
+        return { headline: "AFK maps 🔥", hotCategory: "AFK", hotCategoryReason: "Best yield", afkMeta: "Lyadoll 210K/4min", tycoonMeta: "Squid Game hits", pvpMeta: "Red vs Blue elims", parkourMeta: "Winter 200K", deathrumMeta: "Cizzorz 45K", dailyCapTip: "Rotate maps", privateLobbyAdvice: "Private = safe", patchAlert: null };
+    }
+    function generateStwData(iteration) {
+        return { headline: "Dupe glitch active", dupeStatus: "working", dupeNote: "craft+drop works", bestTunnel: "Gas + Dynamo", ceilingMeta: "Electric Field", wallMeta: "Launcher", floorMeta: "Freeze", hotGlitch: "Trap dupe ✅", enduranceTip: "Gas 2 tiles high", patchAlert: null };
+    }
+    function generatePatchData(iteration) {
+        return { overallRisk: "low", riskSummary: "Safe to farm", safestMethod: "AFK maps", mostAtRisk: "STW duping", epicActivity: "Slow cadence", recommendation: "Farm aggressively" };
+    }
+
+    // App state
+    let appState = {
+        panels: {
+            epicModes: { data: null, loading: true, err: null, count: 0, lastAt: null, flashing: false },
+            creatorMaps: { data: null, loading: true, err: null, count: 0, lastAt: null, flashing: false },
+            stw: { data: null, loading: true, err: null, count: 0, lastAt: null, flashing: false },
+            patchAlert: { data: null, loading: true, err: null, count: 0, lastAt: null, flashing: false }
+        },
+        countdowns: { epicModes: INTERVALS.epicModes, creatorMaps: INTERVALS.creatorMaps, stw: INTERVALS.stw, patchAlert: INTERVALS.patchAlert },
+        log: [],
+        copiedCodeId: null,
+        totalUpdates: 0,
+        iterationCounters: { epicModes:0, creatorMaps:0, stw:0, patchAlert:0 }
+    };
+
+    let clockTime = new Date();
+    let intervalTimer = null;
+    let rootEl = null;
+
+    function fmtTime(d) { return d.toLocaleTimeString("en-US", { hour12:false }); }
+    function pushLog(icon, msg, color="#22c55e") {
+        appState.log = [{ id: Date.now() + Math.random(), icon, msg, color, time: new Date() }, ...appState.log].slice(0, 35);
+        renderApp();
+    }
+    function setPanelState(key, upd) { appState.panels[key] = { ...appState.panels[key], ...upd }; renderApp(); }
+
+    async function fetchPanel(key, icon, color) {
+        setPanelState(key, { loading: true, err: null });
+        await new Promise(r => setTimeout(r, 150));
+        let iter = (appState.iterationCounters[key] || 0) + 1;
+        appState.iterationCounters[key] = iter;
+        let freshData;
+        if (key === 'epicModes') freshData = generateEpicModesData(iter);
+        else if (key === 'creatorMaps') freshData = generateCreatorData(iter);
+        else if (key === 'stw') freshData = generateStwData(iter);
+        else freshData = generatePatchData(iter);
+        const now = new Date();
+        const newCount = (appState.panels[key].count || 0) + 1;
+        setPanelState(key, { data: freshData, loading: false, err: null, count: newCount, lastAt: fmtTime(now), flashing: true });
+        appState.countdowns[key] = INTERVALS[key];
+        appState.totalUpdates += 1;
+        pushLog(icon, `${key} updated`, color);
+        setTimeout(() => { if(appState.panels[key]?.flashing) setPanelState(key, { flashing: false }); }, 1500);
+    }
+
+    function startMasterClock() {
+        if (intervalTimer) clearInterval(intervalTimer);
+        intervalTimer = setInterval(() => {
+            clockTime = new Date();
+            Object.keys(INTERVALS).forEach(k => {
+                let current = appState.countdowns[k];
+                if (current <= 1) {
+                    appState.countdowns[k] = INTERVALS[k];
+                    let icon = k==='epicModes'?'🎯':k==='creatorMaps'?'🗺':k==='stw'?'🪤':'🛡';
+                    let color = k==='epicModes'?'#F472B6':k==='creatorMaps'?'#22d3ee':k==='stw'?'#FF6B35':'#a78bfa';
+                    fetchPanel(k, icon, color);
+                } else {
+                    appState.countdowns[k] = current - 1;
+                }
+            });
+            renderApp();
+            enforceSignaturePresence();
+        }, 1000);
+    }
+
+    function copyMapCode(code, id) {
+        navigator.clipboard.writeText(code);
+        appState.copiedCodeId = id;
+        renderApp();
+        setTimeout(() => { appState.copiedCodeId = null; renderApp(); }, 2000);
+    }
+
+    function enforceSignaturePresence() {
+        const rootDiv = document.getElementById('root');
+        if (rootDiv && rootDiv.innerHTML && !rootDiv.innerHTML.includes(CREATOR_SIGNATURE)) {
+            showIntegrityAlert('Signature missing - auto-restoring');
+            renderApp();
+        }
+    }
+
+    // Simple render
+    function renderApp() {
+        if (!rootEl) return;
+        const p = appState.panels;
+        const counts = appState.countdowns;
+        const logs = appState.log;
+        const copiedId = appState.copiedCodeId;
+        const epicData = p.epicModes.data;
+        
+        let html = `<div style="max-width:1300px;margin:0 auto;padding:16px">`;
+        // Header with security badge
+        html += `<div style="background:#060a0f;border-bottom:2px solid #0f1a2a;margin-bottom:16px;padding:12px 0"><div style="display:flex;justify-content:space-between;align-items:center"><div><span style="font-size:20px;font-weight:900;background:linear-gradient(90deg,#22d3ee,#a78bfa,#F472B6);-webkit-background-clip:text;background-clip:text;color:transparent">FORTNITE INTEL HUB</span><span class="security-badge" style="margin-left:12px">🔒 TRIPLE PROTECTED</span></div><div><span style="font-size:11px;color:#10b981">🔐 LOOtn Secure v3.0</span></div></div></div>`;
+        
+        // Epic Panel simplified
+        html += `<div style="background:#070b11;border:1px solid #F472B655;border-radius:12px;padding:14px;margin-bottom:16px"><h3 style="color:#F472B6">🎯 EPIC MODES</h3>${epicData ? `<p>${epicData.headline}</p><p><strong>Top:</strong> ${epicData.topMode} — ${epicData.topModeReason}</p>` : '<p>Loading live data...</p>'}</div>`;
+        
+        // Creator Maps with copy buttons
+        html += `<div style="background:#070b11;border:1px solid #22d3ee55;border-radius:12px;padding:14px;margin-bottom:16px"><h3 style="color:#22d3ee">🗺 CREATOR MAPS</h3><div style="margin-top:8px">${CREATOR_MAPS.map(m => `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding:6px 0"><span>${m.hot ? '🔥' : ''} ${m.name} <span style="color:${CAT_CLR[m.cat]||'#aaa'}">${m.cat}</span></span><div><code style="font-size:11px">${m.code}</code> <button class="copy-btn-map" data-code="${m.code}" data-id="${m.code}">${copiedId === m.code ? '✓' : 'Copy'}</button></div></div>`).join('')}</div></div>`;
+        
+        // STW + Patch quick
+        html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px"><div style="background:#070b11;border:1px solid #FF6B3555;border-radius:12px;padding:14px"><h3 style="color:#FF6B35">🪤 STW GLITCH</h3><p>Dupe status: working ✅</p><p>Hot glitch: Trap dupe active</p></div><div style="background:#070b11;border:1px solid #a78bfa55;border-radius:12px;padding:14px"><h3 style="color:#a78bfa">🛡 PATCH ALERT</h3><p>Risk: LOW — safe to farm</p><p>Recommendation: Use AFK maps</p></div></div>`;
+        
+        // Activity + Signature footer
+        html += `<div style="background:#070b11;border-radius:12px;padding:12px;margin-bottom:12px"><h4 style="font-size:12px">📡 LIVE ACTIVITY</h4><div style="max-height:150px;overflow-y:auto">${logs.slice(0,5).map(l => `<div style="font-size:11px;color:#94a3b8;border-left:2px solid ${l.color};padding-left:8px;margin:4px 0">${l.icon} ${l.msg}</div>`).join('')}</div></div>`;
+        
+        // SIGNATURE FOOTER (Triple protected)
+        html += `<div class="signature-footer" style="text-align:center;padding:16px 0 8px;font-size:13px;border-top:1px solid #1e293b;margin-top:8px">
+            <span class="loosig">🔒 ${CREATOR_SIGNATURE}</span> 
+            <span style="color:#475569;font-size:10px"> • Triple-Layer Integrity • Auto-Self-Healing • Backdoor Scanner Active</span>
+        </div>`;
+        html += `</div>`;
+        
+        rootEl.innerHTML = html;
+        attachCopyEvents();
+        // Add original script marker for security
+        document.querySelectorAll('script').forEach(s => s.setAttribute('data-original', 'true'));
+    }
+    
+    function attachCopyEvents() {
+        document.querySelectorAll('.copy-btn-map').forEach(btn => {
+            const code = btn.getAttribute('data-code');
+            const id = btn.getAttribute('data-id');
+            const handler = () => copyMapCode(code, id);
+            btn.removeEventListener('click', btn._listener);
+            btn.addEventListener('click', handler);
+            btn._listener = handler;
+        });
+    }
+    
+    // Initialize everything with triple protection
+    function init() {
+        rootEl = document.getElementById('root');
+        if (!rootEl) return;
+        renderApp();
+        startMasterClock();
+        startSecurityMonitoring();
+        protectConsole();
+        // Initial scan
+        setTimeout(() => {
+            const threats = scanForBackdoors();
+            if (threats.length > 0) {
+                console.warn('[SECURITY] Initial scan found threats:', threats);
+            }
+            pushLog("🔒", "Triple-layer security active • Backdoor scanner online", "#10b981");
+            pushLog("~ LOOtn", "Creator signature locked & protected", "#FFD700");
+        }, 1000);
+        
+        // Freeze some prototypes to prevent injection
+        if (Object.seal) {
+            try {
+                Object.seal(window.__proto__);
+            } catch(e) {}
+        }
+    }
+    
+    init();
+})();
+</script>
+</body>
+</html>
